@@ -5,9 +5,9 @@ tags:
   - Survival
   - Model diagnostics
 authors:
-  - name: Tong Zhu
-    affiliation: 1
   - name: Zian Zhuang
+    affiliation: 1
+  - name: Tong Zhu
     affiliation: 1
   - name: Wen Su
     affiliation: 2
@@ -37,12 +37,13 @@ competing risks, and inherited data structures from specialized designs such as 
 nested case-control and case-cohort studies, which require specialized analytical
 approaches. Predictive performance measures enable the evaluation and comparison of the
 predictive or prognostic performance of different models or variables. These measures
-fall into three broad categories: discrimination measures, which quantify a model's
+fall into four broad categories: discrimination measures, which quantify a model's
 ability to distinguish between high- and low-risk subjects through outcome ranking
 (e.g., C-index, time-dependent AUC) [@harrell1982yield; @uno2011c; @heagerty2000roc], calibration measures, which
 assess the agreement between predicted probabilities and observed event rates (e.g.,
-Integrated Calibration Index), and overall prediction error measures (e.g., Brier score)
-[@brier1950verification; @graf1999assessment].
+Integrated Calibration Index), overall prediction error measures (e.g., Brier score)
+[@brier1950verification; @graf1999assessment], and generalized $R^2$ measures
+[@li2019prediction; @zhuang2026competing].
 
 `PAmeasures` addresses these challenges by delivering a unified framework for
 performance evaluation across diverse survival data scenarios, including right-censored
@@ -88,7 +89,7 @@ Brier scores, AUC, and calibration plots [@gerds2026riskregression].
 +=============================+:==============:+:==========:+:============:+:===========:+:==============:+:======:+:===========:+:=================:+
 | *Right-Censored Data*                                                                                                                              |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
-| Pseudo-$R^2$                | ×              |            |              |             |                |        |             | ×                 |
+| Generalized $R^2$           | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | C-index                     | ×              | ×          | ×            | ×           | ×              | ×      |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
@@ -100,7 +101,7 @@ Brier scores, AUC, and calibration plots [@gerds2026riskregression].
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | *Right-Censored Competing Risks Data*                                                                                                              |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
-| Pseudo-$R^2$                | ×              |            |              |             |                |        |             | ×                 |
+| Generalized $R^2$           | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | C-index                     | ×              | ×          |              |             |                | ×      |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
@@ -112,7 +113,7 @@ Brier scores, AUC, and calibration plots [@gerds2026riskregression].
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | *Right-Censored Case-Cohort Data*                                                                                                                  |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
-| Pseudo-$R^2$                | ×              |            |              |             |                |        |             |                   |
+| Generalized $R^2$           | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | C-index                     | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
@@ -124,7 +125,7 @@ Brier scores, AUC, and calibration plots [@gerds2026riskregression].
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | *Right-Censored Nested Case-Control Data*                                                                                                          |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
-| Pseudo-$R^2$                | ×              |            |              |             |                |        |             |                   |
+| Generalized $R^2$           | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
 | C-index                     | ×              |            |              |             |                |        |             |                   |
 +-----------------------------+----------------+------------+--------------+-------------+----------------+--------+-------------+-------------------+
@@ -140,7 +141,7 @@ Brier scores, AUC, and calibration plots [@gerds2026riskregression].
 Although several existing `R` packages implement selected predictive performance
 measures for survival data, these tools are often limited to specific metrics or data
 settings. The contribution of `PAmeasures` is to provide an integrated framework that
-brings together $R^2$-type measures, the C-index, the Brier score, time-dependent AUC,
+brings together generalized $R^2$ measures, the C-index, the Brier score, time-dependent AUC,
 and the Integrated Calibration Index (ICI) across right-censored data, competing risks
 data, right-censored case-cohort studies, and right-censored nested case-control
 studies. `PAmeasures` 2.0.0 integrates two earlier packages: `PAmeasures` 0.1.0, which
@@ -159,8 +160,8 @@ alternatives.
 
 For each type of survival data, `PAmeasures` provides two key modules. First, the
 `Performance Metric Module` incorporates a comprehensive suite of performance evaluation
-metrics, including $R^2$-type measures (pseudo-$R^2$ and its $R^2$ and $L^2$ components
-[@li2019prediction; @zhuang2026competing]), discrimination indices (Harrell's C-index
+metrics, including generalized $R^2$ measures ($R^2$ and $L^2$)
+[@li2019prediction; @zhuang2026competing], discrimination indices (Harrell's C-index
 [@harrell1982yield] and Uno's C-index [@uno2011c] for right-censored data, and a C-index
 for competing risks), overall probability prediction error (the Brier score
 [@brier1950verification; @graf1999assessment]), calibration assessment using the
